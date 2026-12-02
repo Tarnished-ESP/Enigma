@@ -1,5 +1,10 @@
-#include <iostream>
+#include "headers/Encrypt.h"
 
 int main() {
-    std::cout << "Hello World" << std::endl;
+    Encrypt test;
+    test.read("./tests/TESTENCYPT2.txt");
+    std::cout << test.cipher();
+
+
+    return 0;
 }

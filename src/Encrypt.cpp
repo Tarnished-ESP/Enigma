@@ -3,33 +3,48 @@
 Encrypt::Encrypt() : _plain(), _cipher() {}
 
 std::string Encrypt::plain() const { return _plain; }
-std::string Encrypt::cipher() const {return _cipher; }
+std::string Encrypt::cipher() const { return _cipher; }
 
-void Encrypt::read(std::string _file) {
+void Encrypt::read(std::string _file, sens _sens) {
     
     //On admet qu'un fichier n'est pas forcément qu'une ligne, mais peut être un text entier
-    //Donc on fait en sorte de crypté ou décrypté par 4080 caractères (taille d'une case mémoire HDD)
+    //Donc on fait en sorte de crypté ou décrypté par 4096 caractères (taille d'une case mémoire HDD)
     //https://cplusplus.com/doc/tutorial/files/
 
-    std::streampos _chunk = 4080;                               //type spécialisé pr buffer et file positioning
-    char _memblock[_chunk];
-
-    std::ifstream File(_file, std::ios::ate);                   //std::ios::ate -> option d'ouverture qui met le
+    std::ifstream File(_file);                   //std::ios::ate -> option d'ouverture qui met le
     //                                                                             cruseur à la fin du fichier
     
-    while (File) {                                          //Tant que flux est valide
-        File.read(_memblock, _chunk);                       //lit 4080 octets si possibles
-        //std::streamsize n = File.gcount();                  //streamsize type int spécialisé pr nb char transférés ds op
-        //                                                      Donc get le nb de char lu
-        _plain.append(_memblock);
+    if (!File.is_open()) {
+        throw std::invalid_argument("Mauvais nom de fichier");
     }
 
+    const unsigned int _chunk = 4096 ;                               //type spécialisé pr buffer et file positioning
+    char _memblock[_chunk];
+
+    while (!File.eof()) {                                          //Tant que flux est valide
+        File.read(_memblock, _chunk);                           //lit 4096 octets si possibles
+        std::streamsize n = File.gcount();                      //streamsize type int spécialisé pr nb char transférés ds op
+        //                                                      Donc get le nb de char lu
+
+        if (n > 0) {
+            if ((bool) _sens) {
+                _cipher.append(_memblock, n);
+            } else {
+                _plain.append(_memblock, n);
+            }
+        }
+    }
     File.close();
-    
 }
 
-void Encrypt::write(std::string _file) {
+void Encrypt::write(std::string _file, sens _sens) {
     std::ofstream File(_file);
+
+    if ((bool) _sens) {
+        File << _plain;
+    } else {
+        File << _cipher;
+    }
     File << _cipher;
     File.close();
 }
