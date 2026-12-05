@@ -1,10 +1,13 @@
-#include "headers/Encrypt.h"
+#include "headers/Enigma.h"
 
 int main() {
-    Encrypt test;
-    test.read("./tests/TESTENCYPT2.txt");
-    std::cout << test.cipher();
-
+    Enigma enc;
+    char* key = enc.getKey();
+    std::cout << sizeof(key) << "-";
+    for (int i = 0; i < sizeof(key); i++) {
+        std::cout << key[i];
+    }
+    std::cout << std::endl;
 
     return 0;
 }

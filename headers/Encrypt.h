@@ -13,8 +13,8 @@ class Encrypt {
         std::string plain() const;
         std::string cipher() const;
 
-        // virtual void encode() = 0;
-        // virtual void decode() = 0;
+        virtual void encode() = 0;
+        virtual void decode() = 0;
 
         void read(std::string _file, sens _sens = sens::decoding);
         void write(std::string _file, sens _sens = sens::decoding);
