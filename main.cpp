@@ -2,12 +2,13 @@
 
 int main() {
     Enigma enc;
-    char* key = enc.getKey();
-    std::cout << sizeof(key) << "-";
-    for (int i = 0; i < sizeof(key); i++) {
-        std::cout << key[i];
-    }
+    std::string key = enc.getKey();
+    std::cout << key.length() << "-";
+    std::cout << key;
     std::cout << std::endl;
+
+    enc.setKey("bcdefghijklmnopqrstuvwxyza");
+    std::cout << key.length() << "-" << enc.getKey() << std::endl;
 
     return 0;
 }
