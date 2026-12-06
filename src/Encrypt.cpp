@@ -2,8 +2,11 @@
 
 Encrypt::Encrypt() : _plain(), _cipher() {}
 
-std::string Encrypt::plain() const { return _plain; }
-std::string Encrypt::cipher() const { return _cipher; }
+std::string Encrypt::getPlain() const { return _plain; }
+std::string Encrypt::getCipher() const { return _cipher; }
+
+void Encrypt::setPlain(std::string plain) { this->_plain = plain; }
+void Encrypt::setCipher(std::string cipher) {this->_cipher = cipher; }
 
 void Encrypt::read(std::string _file, sens _sens) {
     
@@ -49,3 +52,11 @@ void Encrypt::write(std::string _file, sens _sens) {
     File.close();
 }
 
+//return position in alphabet from 0 to 25
+int Encrypt::positionAlphabet(char c) {
+    if (c >= 'a' && c <= 'z') {
+        return (c - 'a');
+    } else if (c >= 'A' && c <= 'Z') {
+        return (c - 'A');
+    } else {throw std::invalid_argument("char not in alphabet, cannot give it's position");}
+}

@@ -4,11 +4,12 @@
 
 class Enigma : public Encrypt {
     public :
-        //void encode();
-        //void decode();
+        void encode();
+        void decode();
         void setKey(std::string _newKey);
         std::string getKey();
+        
     protected :
     private :
-        std::string _key = "abcdefghijklmnopqrstuvwxyz";
+        std::string _key = "bcdeafghijklmnopqrstuvwxyz";
 };
