@@ -1,23 +1,20 @@
 #pragma once
 
 #include "Encrypt.h"
+#include "Keys.h"
 
 class Enigma : public Encrypt {
     public :
         void encode();
         void decode();
 
-        void setKey1(std::string _newKey);
-        void setKey2(std::string _newKey);
+        void setKey(int number, Keys key);
 
-        //for test only
-        std::string getKey1();
-        std::string getKey2();
     protected :
     private :
-        std::string _key1 = "abcdefghijklmnopqrstuvwxyz";
-        std::string _key2 = "bcdefghijklmnopqrstuvwxyza";
-        std::string _key3 = "cdefghijklmnopqrstuvwxyzab";
+        Keys _key1;
+        Keys _key2;
+        Keys _key3;
 
         int positionAlphabet(char c);
 };
