@@ -22,8 +22,6 @@ class Encrypt {
         void read(std::string _file, sens _sens = sens::decoding);
         void write(std::string _file, sens _sens = sens::decoding);
 
-        int positionAlphabet(char c);
-
     protected :
         std::string _plain;
         std::string _cipher;

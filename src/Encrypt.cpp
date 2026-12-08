@@ -51,12 +51,3 @@ void Encrypt::write(std::string _file, sens _sens) {
     File << _cipher;
     File.close();
 }
-
-//return position in alphabet from 0 to 25
-int Encrypt::positionAlphabet(char c) {
-    if (c >= 'a' && c <= 'z') {
-        return (c - 'a');
-    } else if (c >= 'A' && c <= 'Z') {
-        return (c - 'A');
-    } else {throw std::invalid_argument("char not in alphabet, cannot give it's position");}
-}
