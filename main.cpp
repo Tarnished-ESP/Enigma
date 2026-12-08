@@ -3,10 +3,12 @@
 int main() {
     Enigma enc;
     std::string key = enc.getKey();
-    enc.setPlain("abc ABC");
+    enc.setPlain("aouznciqyutgeiuhighb");
+    std::cout << enc.getPlain() << std::endl;
     enc.encode();
     std::cout << enc.getCipher() << std::endl;
-
+    enc.decode();
+    std::cout << enc.getPlain() << std::endl;
 
     return 0;
 }

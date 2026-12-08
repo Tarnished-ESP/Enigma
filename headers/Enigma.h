@@ -11,5 +11,5 @@ class Enigma : public Encrypt {
         
     protected :
     private :
-        std::string _key = "bcdeafghijklmnopqrstuvwxyz";
+        std::string _key = "abcdefghijklmnopqrstuvwxyz";
 };
